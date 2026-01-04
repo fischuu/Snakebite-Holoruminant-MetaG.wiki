@@ -11,6 +11,19 @@ Phyloflash is a rather memory consuming tool and we have observed that the defau
 
 In the log-files located at `results/read_annotate/phyloflash/log` was indicated that phyloflash couldn't request the memory.
 
+# assemble
+
+## assemble__bowtie2__map
+
+### cram header too small
+Sometimes the bowtie alignment step fails with the error message that the cram header is too small (respective too long). In that case it has helped to use the bam (instead of cram) file format. Set it here:
+
+`config/params.yaml`
+
+-> assemble -> samtools -> out_type -> "bam"
+
+
+
 # General problems while running the pipeline
 
 ## Resource allocation values are not used in slurm submission 
